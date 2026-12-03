@@ -2,6 +2,9 @@
 
 A Chrome extension that uses Gemini to help with Spanish conjugation exercises on Conjuguemos. It can provide a hint without revealing the answer, or suggest an answer with a brief explanation.
 
+bookmarklet [demo](https://itsnotme5218.github.io/conjuhack/bookmarklet/index.html)
+
+
 ## Requirements
 
 - Google Chrome or a Chromium-based browser with Manifest V3 extension support
