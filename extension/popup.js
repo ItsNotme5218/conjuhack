@@ -36,6 +36,11 @@ keyForm.addEventListener("submit", async (event) => {
     if (!validation.ok) {
       throw new Error(getApiError(validationPayload, validation.status));
     }
+    if (!modelIsAvailable(validationPayload)) {
+      throw new Error(
+        "Google accepted the API key, but this model isn't available to it. Check the models enabled for this key in Google AI Studio."
+      );
+    }
 
     await chrome.storage.local.set({ geminiApiKey: apiKey });
     status.dataset.kind = "info";
@@ -138,6 +143,9 @@ function showError(message) {
 
 function getApiError(payload, statusCode) {
   const message = payload.error?.message;
+  if (payload.error?.status === "NOT_FOUND" || statusCode === 404) {
+    return "Google returned 404: the requested model or API endpoint wasn't found for this key. Check that the model is available to this key in Google AI Studio.";
+  }
   if (payload.error?.status === "INVALID_ARGUMENT" ||
       /api key not valid/i.test(message || "")) {
     return "API key rejected by Google. Create a new Gemini API key in Google AI Studio and make sure the key has access to the Gemini API.";
@@ -147,4 +155,11 @@ function getApiError(payload, statusCode) {
     return "API key permission denied. Enable the Generative Language API and remove restrictions that block this app.";
   }
   return message || `Gemini returned HTTP ${statusCode}.`;
+}
+
+function modelIsAvailable(payload) {
+  return (payload.models || []).some((model) =>
+    model.name === `models/${GEMINI_MODEL}` &&
+    (model.supportedGenerationMethods || []).includes("generateContent")
+  );
 }
