@@ -98,18 +98,37 @@
     style.remove();
   });
 
-  root.querySelector("#ct-save").addEventListener("click", () => {
+  root.querySelector("#ct-save").addEventListener("click", async () => {
     const apiKey = apiKeyInput.value.trim();
     if (!apiKey) {
       showError("Enter a Gemini API key before saving.");
       return;
     }
+
+    const saveButton = root.querySelector("#ct-save");
+    saveButton.disabled = true;
+    status.dataset.kind = "info";
+    status.textContent = "Checking API key…";
+
     try {
+      const validation = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models",
+        {
+          headers: { "x-goog-api-key": apiKey }
+        }
+      );
+      const validationPayload = await validation.json().catch(() => ({}));
+      if (!validation.ok) {
+        throw new Error(getApiError(validationPayload, validation.status));
+      }
+
       localStorage.setItem(STORAGE_KEY, apiKey);
       status.dataset.kind = "info";
-      status.textContent = "API key saved in this browser.";
+      status.textContent = "API key verified and saved in this browser.";
     } catch (error) {
-      showError("Couldn't save the API key: " + error.message);
+      showError(error.message);
+    } finally {
+      saveButton.disabled = false;
     }
   });
 
@@ -162,7 +181,7 @@
 
       const payload = await response.json();
       if (!response.ok) {
-        throw new Error(payload.error?.message || "Gemini returned HTTP " + response.status + ".");
+        throw new Error(getApiError(payload, response.status));
       }
 
       const text = payload.candidates?.[0]?.content?.parts
@@ -204,5 +223,18 @@
   function showError(message) {
     status.dataset.kind = "error";
     status.textContent = message;
+  }
+
+  function getApiError(payload, statusCode) {
+    const message = payload.error?.message;
+    if (payload.error?.status === "INVALID_ARGUMENT" ||
+        /api key not valid/i.test(message || "")) {
+      return "API key rejected by Google. Create a new Gemini API key in Google AI Studio and make sure the key has access to the Gemini API.";
+    }
+    if (payload.error?.status === "PERMISSION_DENIED" ||
+        statusCode === 403) {
+      return "API key permission denied. Enable the Generative Language API and remove restrictions that block this page.";
+    }
+    return message || "Gemini returned HTTP " + statusCode + ".";
   }
 })();

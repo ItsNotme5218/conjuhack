@@ -13,7 +13,7 @@ A browser bookmarklet version of the Conjuguemos Tutor. It adds a small tutor pa
 2. Drag the **Conjuguemos Tutor** link onto the browser bookmarks bar.
 3. Open a Conjuguemos exercise.
 4. Click the bookmarklet.
-5. Enter and save your Gemini API key in the panel.
+5. Enter and save your Gemini API key in the panel. Saving verifies the key with Google before storing it.
 6. Choose **Give me a hint** or **Show answer + explanation**.
 
 To remove the panel, click its close button or run the bookmarklet again.
