@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Conjuguemos Tutor Bookmarklet</title>
+    <style>
+      :root {
+        color: #17233b;
+        background: #f7f8fc;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+      body {
+        max-width: 680px;
+        margin: 64px auto;
+        padding: 0 24px;
+        line-height: 1.6;
+      }
+      .bookmarklet {
+        display: inline-block;
+        margin: 8px 0 18px;
+        padding: 12px 16px;
+        border-radius: 8px;
+        background: #5559cf;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .note { color: #68748a; }
+    </style>
+  </head>
+  <body>
+    <h1>Conjuguemos Tutor Bookmarklet</h1>
+    <p>Drag this link to your bookmarks bar:</p>
+    <a id="bookmarklet" class="bookmarklet" href="#">Conjuguemos Tutor</a>
+    <p class="note" id="status">Preparing bookmarklet…</p>
+    <ol>
+      <li>Open a Conjuguemos exercise.</li>
+      <li>Click the bookmark in your bookmarks bar.</li>
+      <li>Enter and save your Gemini API key.</li>
+      <li>Select exercise text for the best result, or use the visible page text.</li>
+    </ol>
+
+    <script>
+      const link = document.querySelector("#bookmarklet");
+      const status = document.querySelector("#status");
+
+      fetch("bookmarklet.js")
+        .then((response) => {
+          if (!response.ok) throw new Error("Could not load bookmarklet.js");
+          return response.text();
+        })
+        .then((source) => {
+          link.href = "javascript:" + encodeURIComponent(source);
+          status.textContent = "Drag the link to your bookmarks bar.";
+        })
+        .catch((error) => {
+          status.textContent =
+            error.message +
+            ". Serve this folder with a local web server, then reload this page.";
+        });
+    </script>
+  </body>
+</html>

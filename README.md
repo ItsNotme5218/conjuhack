@@ -23,6 +23,12 @@ A Chrome extension that uses Gemini to help with Spanish conjugation exercises o
 
 The extension takes a screenshot of the current tab only when you press one of these buttons. Keep the exercise visible and readable for the best results. If the prompt is unclear, Gemini is instructed to say so rather than guess.
 
+## Bookmarklet
+
+A separate no-install bookmarklet is available in [`bookmarklet/`](bookmarklet/). Serve that folder locally and open `index.html`, then drag the **Conjuguemos Tutor** link to your bookmarks bar.
+
+The bookmarklet does not capture screenshots. It reads selected page text first, or up to 12,000 characters of the visible page text. It is useful when you cannot or do not want to install the Chrome extension.
+
 ## API key and privacy
 
 The API key is stored in Chrome's local extension storage and sent directly to Google's Gemini API when you request help. The screenshot is also sent to Gemini for analysis. This project has no separate backend and does not send screenshots or API keys anywhere else.
@@ -33,3 +39,6 @@ The API key is stored in Chrome's local extension storage and sent directly to G
 - `extension/popup.html`, `extension/popup.css` — popup interface
 - `extension/popup.js` — screenshot capture and Gemini API request
 - `extension/README.md` — concise extension installation instructions
+- `bookmarklet/bookmarklet.js` — standalone JavaScript bookmarklet
+- `bookmarklet/index.html` — bookmarklet installation page
+- `bookmarklet/README.md` — bookmarklet installation and privacy instructions
