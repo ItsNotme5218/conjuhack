@@ -1,4 +1,4 @@
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const apiKeyInput = document.querySelector("#api-key");
 const keyForm = document.querySelector("#key-form");
 const answerButton = document.querySelector("#answer-button");
