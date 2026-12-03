@@ -1,6 +1,6 @@
 # Conjuguemos Tutor
 
-A Chrome extension that uses Gemini to help with Spanish conjugation exercises on Conjuguemos. It can provide a hint without revealing the answer, or suggest an answer with a brief explanation.
+A Chrome extension that uses Gemini to help with Spanish conjugation exercises on Conjuguemos. It can provide a hint without revealing the answer, or suggest an answer with a brief explanation. Not available yet on Chrome Web Store because I am not trying to pay $5.
 
 bookmarklet [demo](https://itsnotme5218.github.io/conjuhack/bookmarklet/index.html)
 
@@ -28,9 +28,9 @@ The extension takes a screenshot of the current tab only when you press one of t
 
 ## Bookmarklet
 
-A separate no-install bookmarklet is available in [`bookmarklet/`](bookmarklet/). Serve that folder locally and open `index.html`, then drag the **Conjuguemos Tutor** link to your bookmarks bar.
+A separate no-install bookmarklet is available in [`bookmarklet/`](bookmarklet/). Available on the [demo](https://itsnotme5218.github.io/conjuhack/bookmarklet/index.html) page
 
-The bookmarklet does not capture screenshots. It reads selected page text first, or up to 12,000 characters of the visible page text. It is useful when you cannot or do not want to install the Chrome extension.
+The bookmarklet does not capture screenshots. It reads selected page text first, or up to 12,000 characters of the visible page text. Useful for if your school blocks `chrome://extensions`
 
 ## API key and privacy
 
